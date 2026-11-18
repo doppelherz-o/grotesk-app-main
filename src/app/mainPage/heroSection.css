@@ -1,0 +1,200 @@
+.hero {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  overflow: visible;
+}
+
+.header-container {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+.heroHeaderSentinel {
+  position: absolute;
+  bottom: 35px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  pointer-events: none;
+}
+
+.heroHeader {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 35px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+  font-size: 0.75rem;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  padding: 0 32px;
+  box-sizing: border-box;
+  z-index: 1000;
+  background-color: rgba(16, 16, 16, 0.75);
+  transition:
+    top 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.heroHeader.visible {
+  top: auto;
+  bottom: 0;
+}
+
+.heroHeader.sticky {
+  position: fixed;
+  top: 0;
+  bottom: auto;
+  left: 0;
+}
+
+.heroHeader nav {
+  position: relative;
+  z-index: 11;
+}
+
+.heroHeader a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.heroHeader.sticky {
+  transform: translateY(0);
+}
+
+.imageContainer {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+.slide.active {
+  opacity: 1;
+}
+
+.image {
+  object-fit: cover;
+}
+
+.search-bar-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.search-trigger {
+  cursor: url('/cursor.cur'), pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.search-trigger-icn {
+  transition: opacity 0.2s ease;
+}
+
+.search-bar-wrapper.open .search-trigger-icn {
+  opacity: 0;
+  position: absolute;
+}
+
+.search-bar {
+  width: 0;
+  height: 22px;
+  background-color: white;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 0;
+  overflow: hidden;
+  opacity: 0;
+  gap: 5px;
+  transition:
+    width 0.3s ease-out,
+    opacity 0.2s ease-out,
+    padding 0.3s ease-out;
+}
+
+.search-bar-wrapper.open .search-bar {
+  width: 250px;
+  padding: 0 5px;
+  opacity: 1;
+}
+
+.searchIcn {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+}
+
+.search-bar-wrapper.open .searchIcn {
+  margin-left: 0;
+}
+
+.search-divider {
+  width: 0.5px;
+  height: 14px;
+  background-color: #101010;
+  margin: 0 5px;
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity 0.2s ease-out 0.1s;
+}
+
+.search-bar-wrapper.open .search-divider {
+  opacity: 1;
+}
+
+.search-input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: var(--font-gotham), sans-serif;
+  font-size: 8px;
+  font-weight: 300;
+  color: #101010;
+  text-transform: uppercase;
+  padding: 0;
+  margin: 0;
+  opacity: 0;
+  transition: opacity 0.2s ease-out 0.15s;
+}
+
+.search-input::placeholder {
+  color: #101010;
+  text-transform: uppercase;
+}
+
+.search-bar-wrapper.open .search-input {
+  opacity: 1;
+}
+
+.heroHeaderSentinel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  pointer-events: none;
+  visibility: hidden;
+}

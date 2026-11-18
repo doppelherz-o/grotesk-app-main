@@ -1,0 +1,9 @@
+.item-page-container {
+  width: 100%;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.item-page-content {
+  width: 100%;
+}
