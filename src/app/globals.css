@@ -87,3 +87,61 @@ body {
   from { opacity: 0; transform: translateX(20px); }
   to { opacity: 1; transform: translateX(0); }
 }
+
+/* День 13: адаптив от 425px до десктопа */
+
+:root {
+  --page-pad: clamp(12px, 2.5vw, 48px);
+  --text-base: clamp(13px, 0.5vw + 11px, 16px);
+  --text-lg: clamp(18px, 0.9vw + 14px, 28px);
+  --text-xl: clamp(24px, 1.6vw + 16px, 44px);
+  --header-height: clamp(32px, 3vw, 44px);
+}
+
+body {
+  font-size: var(--text-base);
+}
+
+@media (max-width: 1024px) {
+  nav {
+    font-size: 0.7rem;
+    gap: clamp(8px, 1.5vw, 21px);
+  }
+
+  header {
+    padding-inline: var(--page-pad);
+  }
+}
+
+@media (max-width: 768px) {
+  footer {
+    height: auto;
+    min-height: 47px;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px var(--page-pad);
+  }
+
+  .header-left {
+    gap: clamp(8px, 2vw, 26px);
+  }
+}
+
+@media (max-width: 425px) {
+  nav {
+    flex-wrap: wrap;
+    row-gap: 6px;
+    font-size: 0.65rem;
+  }
+
+  body {
+    letter-spacing: 0;
+  }
+
+  input,
+  button,
+  select,
+  textarea {
+    font-size: var(--text-base);
+  }
+}
