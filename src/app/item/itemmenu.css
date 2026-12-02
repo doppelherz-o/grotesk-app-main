@@ -70,3 +70,11 @@
   word-wrap: break-word;
   overflow-wrap: break-word;
 }
+
+.menu-logo {
+  display: block;
+  margin: 25px auto 0;
+  width: 247px;
+  max-width: 100%;
+  height: auto;
+}
