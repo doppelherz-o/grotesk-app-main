@@ -1,13 +1,13 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { Suspense, useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import PageHeader from "../mainPage/PageHeader";
 import Breadcrumbs from "../breadcrumbs";
 import { getOrderById } from "../orders/ordersService";
 import "./order.css";
 
-export default function OrderPage() {
+function OrderPageContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [order, setOrder] = useState(null);
@@ -79,5 +79,13 @@ export default function OrderPage() {
         <button className="order-back-btn" onClick={() => router.push("/profile")}>BACK TO PROFILE</button>
       </div>
     </>
+  );
+}
+
+export default function OrderPage() {
+  return (
+    <Suspense fallback={null}>
+      <OrderPageContent />
+    </Suspense>
   );
 }

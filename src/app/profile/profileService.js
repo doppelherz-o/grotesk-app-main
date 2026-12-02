@@ -1,5 +1,6 @@
 import { apiGet, apiPost } from "../backend";
 import { shouldUseLocalFallback } from "../backendStatus";
+import { API } from "../apiConfig";
 
 const ITEMS_KEY = "grotesk_items";
 const FAVORITES_KEY = "grotesk_favorites";
@@ -49,7 +50,20 @@ export function addItem(item) {
         });
       });
     }
-    fetch("http://localhost:8000/api/items/", { method: "POST", body: fd }).catch(() => {});
+    appendBackendFields(fd, newItem);
+    fetch(`${API}/items/`, { method: "POST", body: fd })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((created) => {
+        if (created?.id) {
+          const stored = getItems();
+          const idx = stored.findIndex((i) => i.id === newItem.id);
+          if (idx !== -1) {
+            stored[idx].apiId = created.id;
+            saveItems(stored);
+          }
+        }
+      })
+      .catch(() => {});
   }
 
   return newItem;
@@ -100,7 +114,8 @@ export function updateItem(itemId, updates) {
         });
       });
     }
-    fetch(`http://localhost:8000/api/items/${itemId}/`, { method: "PATCH", body: fd }).catch(() => {});
+    appendBackendFields(fd, updated);
+    fetch(`${API}/items/${updated.apiId || itemId}/`, { method: "PATCH", body: fd }).catch(() => {});
   }
   return items[idx];
 }
@@ -145,10 +160,11 @@ export function seedDefaultItem() {
 }
 
 export function deleteItem(itemId) {
+  const existing = getItems().find((i) => i.id === itemId);
   const items = getItems().filter((i) => i.id !== itemId);
   saveItems(items);
   if (!shouldUseLocalFallback()) {
-    fetch(`http://localhost:8000/api/items/${itemId}/`, { method: "DELETE" }).catch(() => {});
+    fetch(`${API}/items/${existing?.apiId || itemId}/`, { method: "DELETE" }).catch(() => {});
   }
 }
 
@@ -190,7 +206,7 @@ export function removeFavorite(telegram, itemId) {
   const favs = getFavorites(telegram).filter((id) => id !== itemId);
   localStorage.setItem(FAVORITES_KEY + "_" + telegram, JSON.stringify(favs));
   if (!shouldUseLocalFallback()) {
-    fetch(`http://localhost:8000/api/items/favorites/?telegram=${telegram}&item_id=${itemId}`, {
+    fetch(`${API}/items/favorites/?telegram=${telegram}&item_id=${itemId}`, {
       method: "DELETE",
     }).catch(() => {});
   }
@@ -199,6 +215,13 @@ export function removeFavorite(telegram, itemId) {
 export function getFavoriteItems(telegram) {
   const favIds = getFavorites(telegram);
   return getItems().filter((i) => favIds.includes(i.id));
+}
+
+function appendBackendFields(fd, item) {
+  // Django models use different field names than the local storage shape.
+  if (item.sellerCountry) fd.append("country", item.sellerCountry);
+  if (item.postedBy) fd.append("seller_telegram", item.postedBy);
+  if (item.shoeStandard) fd.append("shoe_standard", item.shoeStandard);
 }
 
 function dataURLtoBlob(url) {

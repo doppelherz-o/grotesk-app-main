@@ -4,9 +4,8 @@ import { useState, useEffect } from "react";
 import PageHeader from "../mainPage/PageHeader";
 import Breadcrumbs from "../breadcrumbs";
 import { shouldUseLocalFallback } from "../backendStatus";
+import { API } from "../apiConfig";
 import "./migrate.css";
-
-const API = "http://localhost:8000/api";
 
 function dataURLtoBlob(url) {
   if (!url || !url.startsWith("data:")) return null;

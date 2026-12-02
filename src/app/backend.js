@@ -1,6 +1,5 @@
 import { shouldUseLocalFallback } from "./backendStatus";
-
-const API = "http://localhost:8000/api";
+import { API } from "./apiConfig";
 
 async function api(method, path, body, isFormData = false) {
   if (shouldUseLocalFallback()) return null;

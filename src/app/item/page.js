@@ -1,12 +1,13 @@
 "use client";
 
+import { Suspense } from "react";
 import "./itempage.css";
 import PageHeader from "../mainPage/PageHeader";
 import Breadcrumbs from "../breadcrumbs";
 import ItemPageHorizontal from "./itempagehorizontal";
 import { useSearchParams } from "next/navigation";
 
-export default function ItemPage() {
+function ItemPageContent() {
   const searchParams = useSearchParams();
   const id = searchParams.get("id");
   return (
@@ -17,5 +18,13 @@ export default function ItemPage() {
         <ItemPageHorizontal id={id} />
       </div>
     </>
+  );
+}
+
+export default function ItemPage() {
+  return (
+    <Suspense fallback={null}>
+      <ItemPageContent />
+    </Suspense>
   );
 }

@@ -17,7 +17,13 @@ export async function POST(request) {
     }
 
     if (!BOT_TOKEN) {
-      return NextResponse.json({ success: false, error: "Bot token not configured. Set TELEGRAM_BOT_TOKEN in your environment." }, { status: 500 });
+      // Local/offline sign-up: without a bot we skip the Telegram lookup
+      // instead of blocking registration entirely.
+      return NextResponse.json({
+        success: true,
+        chatId: `local-${tg}`,
+        message: "Telegram bot not configured. Using local verification.",
+      });
     }
 
     const resp = await fetch(`${API_BASE}/getUpdates`, { cache: "no-store" });

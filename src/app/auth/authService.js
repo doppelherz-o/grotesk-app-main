@@ -1,5 +1,6 @@
 import { apiGet, apiFormPatch } from "../backend";
 import { shouldUseLocalFallback } from "../backendStatus";
+import { API_ORIGIN } from "../apiConfig";
 
 const USERS_KEY = "grotesk_users";
 const SESSION_KEY = "grotesk_session";
@@ -56,6 +57,7 @@ export function completeRegistration(telegram, password, chatId) {
 }
 
 export function login(telegram, password) {
+  ensureAdminAccount();
   const tg = normalizeTelegram(telegram);
   if (!tg) return { success: false, error: "Telegram username is required" };
   if (!password) return { success: false, error: "Password is required" };
@@ -214,7 +216,7 @@ export async function updateUserProfileToApi(telegram, updates) {
       const blob = dataURLtoBlob(updates.designerProfile.logo);
       if (blob) fd.append("designer_logo", new File([blob], "logo.webp", { type: blob.type }));
     }
-    const res = await fetch(`http://localhost:8000/api/users/${tg}/`, { method: "PATCH", body: fd });
+    const res = await fetch(`${API_ORIGIN}/api/users/${tg}/`, { method: "PATCH", body: fd });
     if (res.ok) return { success: true, api: true };
   } catch {}
   return local;

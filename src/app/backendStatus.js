@@ -1,3 +1,5 @@
+import { API } from "./apiConfig";
+
 let _backendAvailable = null;
 let _forceLocal = false;
 let _checking = false;
@@ -23,8 +25,8 @@ export function initBackendCheck() {
 
 export async function checkBackend() {
   try {
-    const res = await fetch("http://localhost:8000/api/items/?limit=1", {
-      method: "HEAD",
+    const res = await fetch(`${API}/items/?limit=1`, {
+      method: "GET",
       signal: AbortSignal.timeout(5000),
     });
     _backendAvailable = res.ok;

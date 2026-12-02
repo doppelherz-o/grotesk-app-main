@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import "./auth.css";
 import { getHeroImages } from "../mainPage/heroImages";
 import PageHeader from "../mainPage/PageHeader";
@@ -14,7 +15,9 @@ export default async function AuthPage() {
       <PageHeader />
       <Breadcrumbs />
       <main className="auth-page-content">
-        <AuthCard />
+        <Suspense fallback={null}>
+          <AuthCard />
+        </Suspense>
       </main>
     </div>
   );

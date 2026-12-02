@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef, useMemo } from "react";
+import { Suspense, useState, useEffect, useRef, useMemo } from "react";
 import { useSearchParams } from "next/navigation";
 import SearchBarComponent from "../SearchBarComponent";
 import ItemCard from "./itemCard";
@@ -100,7 +100,7 @@ function getLocalItems() {
   }
 }
 
-export default function Catalog() {
+function CatalogContent() {
   const searchParams = useSearchParams();
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [menuStyle, setMenuStyle] = useState({ top: 0, height: "100vh" });
@@ -310,5 +310,13 @@ export default function Catalog() {
         </div>
       </div>
     </>
+  );
+}
+
+export default function Catalog() {
+  return (
+    <Suspense fallback={null}>
+      <CatalogContent />
+    </Suspense>
   );
 }

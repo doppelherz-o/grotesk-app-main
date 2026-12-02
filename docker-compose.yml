@@ -28,9 +28,26 @@ services:
       DJANGO_DB_NAME: grotesk
       DJANGO_DB_USER: grotesk
       DJANGO_DB_PASSWORD: grotesk
+      DJANGO_DEBUG: "True"
     volumes:
       - ./backend:/app
       - media:/app/media
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/items/', timeout=3)\""]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  frontend:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000/api
+    depends_on:
+      backend:
+        condition: service_healthy
 
 volumes:
   pgdata:
