@@ -188,25 +188,19 @@ function CatalogContent() {
   }, [isFilterOpen]);
 
   useEffect(() => {
-    if (isFilterOpen) {
-      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-      document.body.style.position = 'fixed';
-      document.body.style.top = `-${scrollTop}px`;
-      document.body.style.width = '100%';
-      document.body.style.overflow = 'hidden';
-    } else {
-      const scrollTop = document.body.style.top;
-      document.body.style.position = '';
-      document.body.style.top = '';
-      document.body.style.width = '';
-      document.body.style.overflow = '';
-      if (scrollTop) window.scrollTo(0, -parseInt(scrollTop));
-    }
+    if (!isFilterOpen) return;
+
+    // Блокируем только прокрутку. position: fixed на body ломает flex-раскладку
+    // страницы: она растягивается на весь экран и бар с фильтром уезжает вниз.
+    const root = document.documentElement;
+    const scrollY = window.scrollY;
+    root.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+
     return () => {
-      document.body.style.position = '';
-      document.body.style.top = '';
-      document.body.style.width = '';
+      root.style.overflow = '';
       document.body.style.overflow = '';
+      window.scrollTo(0, scrollY);
     };
   }, [isFilterOpen]);
 
